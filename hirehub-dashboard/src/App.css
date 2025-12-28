@@ -1,0 +1,419 @@
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8f9fa; margin: 0; }
+.container { padding: 20px; max-width: 1200px; margin: auto; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.logo { font-size: 24px; font-weight: bold; color: #333; }.job-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border: 1px solid #dee2e6; /* Light gray border for the whole table */
+  margin-top: 10px;
+}
+
+.job-table th, .job-table td {
+  border: 1px solid #dee2e6; /* Grid-like borders for every cell */
+  padding: 12px 15px;
+  vertical-align: top;
+}
+
+.title-blue { color: #007bff; font-weight: bold; font-size: 1.1em; cursor: pointer; }
+.tags { color: #666; font-size: 0.9em; margin: 5px 0; }
+.expand-btn { background: none; border: none; color: #007bff; cursor: pointer; padding: 0; font-size: 0.9em; display: flex; align-items: end; gap: 4px; }
+
+.details-pane { background: #fafafa; padding: 20px !important; }
+.details-grid { display: grid; grid-template-columns: 200px 1fr 1fr; gap: 30px; }
+
+.sidebar-tab { padding: 10px; cursor: pointer; border-left: 3px solid transparent; margin-bottom: 5px; }
+.sidebar-tab.active { border-left: 3px solid #007bff; background: #eef6ff; font-weight: bold; }
+.badge { background: #007bff; color: white; padding: 2px 6px; border-radius: 10px; font-size: 0.8em; float: right; }
+
+.submit-btn { width: 100%; padding: 10px; background: #28a745; color: white; border: none; border-radius: 4px; margin-top: 20px; cursor: pointer; }
+.update-item { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px dashed #ccc; }
+
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; }
+.modal { background: white; padding: 30px; border-radius: 8px; width: 400px; }
+.modal input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.apply-btn { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+.cancel-btn { background: #eee; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* Fill the container height */
+  min-height: 350px; /* Adjust based on your content */
+}
+
+.sidebar-section {
+  margin-bottom: 20px;
+}
+
+/* This pushes the button to the bottom of the sidebar div */
+.submit-btn {
+  margin-top: auto; 
+  width: 100%;
+  padding: 12px;
+  background: #28a745; /* Green color from your screenshot */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: #218838;
+}
+
+/* Ensure the detail grid stretches to allow the sidebar to expand */
+.details-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr 1fr;
+  gap: 30px;
+  align-items: stretch; /* Crucial for margin-top: auto to work */
+}
+
+/* 2. Make the Details cell a relative container */
+.job-title-cell {
+  position: relative; /* Essential to pin the button */
+  min-height: 100px;  /* Ensures enough space for the button at the bottom */
+  padding-bottom: 30px; /* Space so text doesn't overlap the button */
+}
+
+/* 3. Pin the "Click for Details" button to the bottom right */
+.expand-btn-bottom {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: none;
+  border: none;
+  color: #007bff;
+  cursor: pointer;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  font-weight: 500;
+}
+.inner-table {
+  width: 100%;
+  border-collapse: collapse;   /* THIS kills the breaks */
+  border-spacing: 0;
+  margin-top: 10px;
+  border: 1px solid #eee;
+}
+
+.inner-table th,
+.inner-table td {
+  border: 1px solid #eee;
+  padding: 8px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.inner-table th {
+  background-color: #f8f9fa;
+}
+/* Sorting Header */
+.sort-box {
+    display: flex;
+    align-items: center;
+    background-color: #4a90e2; /* Blue matching image_71d3df */
+    padding: 5px 10px;
+    border-radius: 2px;
+}
+
+.sort-label { color: white; font-weight: 500; margin-right: 8px; }
+
+.sort-select {
+    padding: 4px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 0.9rem;
+}
+
+/* Grid Layout for Details */
+.details-grid {
+    display: grid;
+    grid-template-columns: 200px 1.5fr 1.2fr; /* Match the 3-division look */
+    gap: 25px;
+    padding: 20px;
+    background: #fdfdfd;
+}
+
+/* Sidebar & Highlighting */
+.sidebar .tab {
+    padding: 12px 15px;
+    cursor: pointer;
+    font-weight: 500;
+    border-left: 4px solid transparent;
+    transition: background 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar .tab.active {
+    background-color: #ebf4ff; /* Light highlight from image_71d389 */
+    border-left: 4px solid #007bff; /* Blue indicator bar */
+    color: #007bff;
+}
+
+.blue-badge {
+    background: #007bff;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Inner Table with Borders */
+.students-inner-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.students-inner-table th, .students-inner-table td {
+    border: 1px solid #e0e0e0;
+    padding: 10px;
+    text-align: left;
+    font-size: 0.85rem;
+}
+
+.students-inner-table th { background-color: #f8f9fa; }
+
+/* Right side content */
+.right-panel { border-left: 1px solid #eee; padding-left: 20px; }
+.jd-content ul, .jd-content ol { padding-left: 20px; margin-top: 10px; }
+.jd-content li { margin-bottom: 8px; font-size: 0.9rem; }
+
+/* Submit Button */
+.green-submit-btn {
+    width: 100%;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px;
+    margin-top: 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Darkens background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Ensures it is on the very top */
+}
+
+.modal {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    width: 450px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.apply-btn {
+    background-color: #007bff; /* Bright blue color */
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.apply-btn:hover {
+    background-color: #0056b3;
+}
+/* Container for Title and Filters */
+.table-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.table-header-row h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+/* Filter Grouping */
+.student-filters {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+/* Search Input Styling */
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 10px;
+  color: #888;
+}
+
+.student-search {
+  padding: 6px 10px 6px 30px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  width: 200px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.student-search:focus {
+  border-color: #4a90e2;
+}
+
+/* Mini Sort Dropdown */
+.mini-sort {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.mini-select {
+  padding: 5px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+  outline: none;
+}
+
+/* View Link Styling */
+.view-link {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.view-link:hover {
+  text-decoration: underline;
+}
+
+.empty-table-msg {
+  text-align: center;
+  padding: 30px !important;
+  color: #999;
+  font-style: italic;
+}
+
+/* Sidebar and Highlighting */
+.sidebar { display: flex; flex-direction: column; height: 100%; min-height: 350px; border-right: 1px solid #eee; padding-right: 10px; }
+.sidebar-tab { padding: 12px; cursor: pointer; border-left: 4px solid transparent; color: #555; transition: 0.2s; }
+.sidebar-tab.active { background-color: #eef6ff; border-left: 4px solid #007bff; color: #007bff; font-weight: bold; }
+.submit-btn { margin-top: auto; background: #28a745; color: white; border: none; padding: 12px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+
+/* Sidebar Button Highlighting */
+.sidebar-tab {
+    padding: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 6px;
+    border-left: 4px solid transparent;
+    background-color: #f8f9fa; /* Slight background for all buttons */
+    transition: all 0.2s ease;
+}
+
+.sidebar-tab.active {
+    background-color: #eef6ff; /* Blue highlight */
+    border-left: 4px solid #007bff;
+    color: #007bff;
+    box-shadow: 0 2px 4px rgba(0,123,255,0.1); /* Subtle shadow for depth */
+}
+
+/* Info blocks for Registration and Last Update */
+.tab-title { font-weight: bold; font-size: 0.95rem; margin-bottom: 4px; }
+.tab-title-dim { font-weight: bold; font-size: 0.95rem; color: #0062cc; margin-bottom: 4px; }
+.tab-sub { font-size: 0.8rem; color: #666; }
+
+.sidebar-info-only {
+    padding: 12px;
+    margin-bottom: 8px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+}
+
+/* Search and Filters */
+.search-container { position: relative; width: 100%; }
+.search-icon { position: absolute; left: 10px; top: 10px; color: #aaa; }
+.student-search {
+    width: 100%;
+    padding: 8px 10px 8px 32px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+/* Division Layout */
+.details-grid {
+    display: grid;
+    grid-template-columns: 220px 1.5fr 1fr;
+    gap: 20px;
+    background: #fff;
+    padding: 15px;
+}
+/* Division 1: Sidebar Styling */
+.sidebar-tab {
+    padding: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    background: #f8f9fa;
+    border-left: 4px solid transparent;
+}
+
+.sidebar-tab.active {
+    background: #eef6ff; /* Light blue highlight */
+    border-left: 4px solid #007bff; /* Darker blue bar */
+    color: #007bff;
+}
+
+/* Sidebar Info (Last Site Update) */
+.sidebar-info-only {
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #f1f1f1;
+    border-radius: 4px;
+    color: #333;
+}
+/* Grid Layout */
+.details-grid { display: grid; grid-template-columns: 200px 1.5fr 1fr; gap: 20px; align-items: stretch; }
+.middle-content { padding: 0 10px; }
+.right-panel { border-left: 1px solid #eee; padding-left: 20px; }
+
+/* Table Borders */
+.job-table, .inner-table { width: 100%; border-collapse: collapse; border: 1px solid #dee2e6; }
+.job-table td, .inner-table td, .inner-table th { border: 1px solid #dee2e6; padding: 10px; }
+
+/* Sorting Box */
+.sort-box { display: flex; align-items: center; background-color: #4a90e2; padding: 5px 10px; color: white; }
+.sort-select { margin-left: 10px; padding: 4px; }
+
+/* Modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; }
+.modal { background: white; padding: 30px; border-radius: 8px; width: 400px; }
+.form-group { margin-bottom: 12px; display: flex; flex-direction: column; text-align: left; }
+.form-group input { padding: 8px; border: 1px solid #ddd; margin-top: 5px; }
