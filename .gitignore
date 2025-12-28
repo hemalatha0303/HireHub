@@ -1,0 +1,5 @@
+node_modules/
+backend/uploads/*
+.env
+build/
+.DS_Store
